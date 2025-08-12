@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>판매 페이지 기능</title>
+<style>
+  body {
+    margin: 0;
+    font-family: sans-serif;
+  }
+
+  /* 팝업 스타일 */
+  #popup {
+    position: fixed;
+    top: 30%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0,0,0,0.8);
+    color: white;
+    padding: 20px 30px;
+    border-radius: 10px;
+    z-index: 1000;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+  }
+  #popup.show {
+    opacity: 1;
+  }
+  #popup button {
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 18px;
+    margin-left: 10px;
+    cursor: pointer;
+  }
+
+  /* 우측 상단 버튼 박스 */
+  #float-box {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.3);
+    overflow: hidden;
+    z-index: 999;
+  }
+  #float-box button {
+    display: block;
+    width: 100%;
+    padding: 10px 15px;
+    border: none;
+    background: white;
+    cursor: pointer;
+    border-bottom: 1px solid #ddd;
+    font-weight: bold;
+  }
+  #float-box button:hover {
+    background: #f0f0f0;
+  }
+
+  /* 섹션 스타일 */
+  section {
+    padding: 50px 20px;
+    min-height: 100vh;
+    border-bottom: 1px solid #ccc;
+  }
+  h2 {
+    margin-top: 0;
+  }
+</style>
+</head>
+<body>
+
+<!-- 팝업 -->
+<div id="popup">
+  <span>방문해 주셔서 감사합니다!</span>
+  <button onclick="closePopup()">✕</button>
+</div>
+
+<!-- 우측 상단 버튼 -->
+<div id="float-box">
+  <button onclick="scrollToSection('sample')">샘플</button>
+  <button onclick="scrollToSection('notice')">주의사항</button>
+  <button onclick="scrollToSection('info')">안내사항</button>
+</div>
+
+<!-- 컨텐츠 -->
+<section id="sample">
+  <h2>샘플</h2>
+  <p>이곳에 샘플 내용을 적으세요.</p>
+</section>
+
+<section id="notice">
+  <h2>주의사항</h2>
+  <p>이곳에 주의사항 내용을 적으세요.</p>
+</section>
+
+<section id="info">
+  <h2>안내사항</h2>
+  <p>이곳에 안내사항 내용을 적으세요.</p>
+</section>
+
+<script>
+  // 팝업 보이기
+  window.addEventListener('load', () => {
+    const popup = document.getElementById('popup');
+    popup.classList.add('show');
+    setTimeout(() => {
+      popup.classList.remove('show');
+    }, 3000); // 3초 후 자동 숨김
+  });
+
+  function closePopup() {
+    document.getElementById('popup').classList.remove('show');
+  }
+
+  // 스크롤 이동
+  function scrollToSection(id) {
+    document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+  }
+</script>
+</body>
+</html>
